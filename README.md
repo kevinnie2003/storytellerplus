@@ -1,5 +1,7 @@
 # 说书人普拉斯
 
+> **已迁移**：网页版现在在 [kevinnie2003/botc-storyteller](https://github.com/kevinnie2003/botc-storyteller)，网址是 https://kevinnie2003.github.io/botc-storyteller/ 。这个仓库不再更新，以前的网址会自动跳到新网址。
+
 给线下血染钟楼说书人用的魔典工具：导入剧本、配版、发角色、管魔典、过夜晚、主持投票、记录整局，还有 AI 帮你配版、出主意和做复盘。开了“说书人联机”之后，夜里的信息可以直接发到玩家手机上。
 
 - **说书人（网页版）：https://kevinnie2003.github.io/storytellerplus/**

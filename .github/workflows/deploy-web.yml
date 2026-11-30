@@ -1,10 +1,11 @@
-# 网页版：main 上 web/ 有改动时，打包并发布到 GitHub Pages
-name: Deploy web
+# 网站搬到了 kevinnie2003/botc-storyteller（https://kevinnie2003.github.io/botc-storyteller/）。
+# 这里只发布 redirect/：旧网址打开后跳到新网址，并清掉旧网址的离线缓存
+name: Deploy redirect
 
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/deploy-web.yml']
+    paths: ['redirect/**', '.github/workflows/deploy-web.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,25 +20,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: npm ci
-      - run: npm run build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
-          # 说书人联机的中转地址（relay/ 部署到 Cloudflare 后，在仓库的 Variables 里设 RELAY_URL）
-          VITE_RELAY_URL: ${{ vars.RELAY_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/dist
+          path: redirect
 
   deploy:
     needs: build
